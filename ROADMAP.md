@@ -8,7 +8,7 @@ Where this plugin could go. Items here are aspirations, not commitments. When an
 
 ## Near-term
 
-No active near-term items.
+- **Re-verify the Cowork mode** — Decision 006's handoff assumes Cowork mounts the workspace with `unlink` denied, so git writes leave stale locks. That may no longer be true (raised 2026-12-10 from the Ostara Garden). Test a commit, a merge and a PR in a current Cowork session; if writes complete cleanly, retire or narrow the `cowork` mode across `commit`, `merge` and `pr`, and update AGENTS.md and SETUP.md together. Flagged as possibly stale in `skills/commit/SKILL.md` and AGENTS.md meanwhile. `status: idea`
 
 ## Future explorations
 
@@ -17,6 +17,7 @@ No active near-term items.
 - **`/sync` skill** — Pull/rebase with conflict handling guidance. Especially valuable in sandboxed environments where merge conflicts can be disorienting. `status: idea`
 - **`/release` skill** — Tag and release workflow with version bumping, changelog generation, and push confirmation. Could integrate with the versioning conventions established across all plugins. `status: idea`
 - **`/diff` skill** — Review changes with context before committing. More detailed than what `/commit` shows — full file-level diffs with annotation. `status: idea`
+- **Fold into Agentic Knowledge Gardens** — The git workflows (commit, merge, PR, status) are part of how a knowledge garden is tended, and the Ostara Garden now writes its own commit and merge rules into its `AGENTS.md` rather than depending on this plugin. Consider merging this plugin into `agentic-knowledge-gardens` so a garden gets its git practice from the same place as its scaffold, rather than as a separate install. Weigh against keeping a standalone plugin for repos that are not gardens. Raised 2026-12-10. `status: idea`
 - **More host wrappers** — Extend the `AGENTS.md` canonical pattern if other tool-specific compatibility files become relevant. `status: idea`
 
 ## Parking lot

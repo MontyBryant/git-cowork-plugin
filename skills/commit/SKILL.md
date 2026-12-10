@@ -22,6 +22,8 @@ The workflow runs in one of two modes, chosen automatically in Step 1:
 - **`local`** — full local terminal hosts (Claude Code, Codex, Cursor). The skill stages and commits directly.
 - **`cowork`** — sandboxed hosts (Claude Cowork) where the workspace is mounted with `unlink` denied: files can be created but not deleted, so git cannot complete a commit. It leaves stale `.git/*.lock` files it can't remove, which wedges the next git operation. In this mode the skill does **not** attempt any git write. It performs all the read-only work — status, diff, convention discovery, analysis, message drafting — and emits a single, context-rich **handoff prompt** the user pastes into Claude Code, which runs the commit on the host.
 
+> **Possibly stale (flagged 2026-12-10).** This mode was written when Cowork mounted the workspace with `unlink` denied. Cowork may now be able to write to git directly; that has not been re-verified. Until it is, keep the mode, but if a Cowork session shows git writes completing cleanly (no stale `.git/*.lock` left behind), report it — see ROADMAP.md § *Near-term*.
+
 Steps 2–6 are read-only and identical in both modes. Only Step 1 and Step 7 differ by environment.
 
 ## Step 1: Detect environment and handle stale lock files

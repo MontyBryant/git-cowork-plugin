@@ -60,7 +60,7 @@ Cowork install is via a `.plugin` zip uploaded through Claude Desktop. Two paths
 - This repo has no heavy runtime path requirements; skills are markdown-first.
 - Distinguish between two effective host modes:
   - `local` — full local terminal hosts such as Claude Code, Codex, or Cursor; skills stage, commit, and push directly.
-  - `cowork` — constrained sandbox (Claude Cowork) where the workspace mount denies `unlink`, so git writes can't complete and there are no push credentials. Skills do all read-only work, then emit a single context-rich **handoff prompt** for Claude Code — carrying the session's intent and a fully-drafted commit message so Code can commit without rebuilding context from the diff, while choosing the git mechanics itself. They never attempt a write that would leave a stale lock and wedge the repo, and never predefine git commands.
+  - `cowork` — *(possibly stale, flagged 2026-12-10: Cowork may now write to git; re-verify before relying on this — ROADMAP § Near-term)* constrained sandbox (Claude Cowork) where the workspace mount denies `unlink`, so git writes can't complete and there are no push credentials. Skills do all read-only work, then emit a single context-rich **handoff prompt** for Claude Code — carrying the session's intent and a fully-drafted commit message so Code can commit without rebuilding context from the diff, while choosing the git mechanics itself. They never attempt a write that would leave a stale lock and wedge the repo, and never predefine git commands.
 - Use host-aware behaviour, but avoid Claude-first naming where a more general term works.
 - See Decision 006 for the cowork handoff rationale.
 
